@@ -15,7 +15,7 @@ export const site = {
   bankRecipient: '',
 
   facebookUrl: 'https://www.facebook.com/profile.php?id=61578793896452',
-  instagramUrl: '',
+  instagramUrl: 'https://www.instagram.com/foundationforcdgandautism/',
   email: 'cdggeorgiafoundation@gmail.com',
   phone: '598 71 99 98',
 };

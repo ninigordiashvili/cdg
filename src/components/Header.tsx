@@ -20,6 +20,12 @@ const StyledHeader = styled.header<{ $scrolled: boolean }>`
   backdrop-filter: blur(10px);
   border-bottom: 1px solid ${({ $scrolled }) => ($scrolled ? colors.line : 'transparent')};
   transition: border-color 0.2s ease;
+
+  /* backdrop-filter makes this element the containing block for the fixed
+     mobile drawer, which would collapse it to the header's height. */
+  @media (max-width: ${NAV_BREAKPOINT}) {
+    backdrop-filter: none;
+  }
 `;
 
 const Bar = styled(Container)`
@@ -188,7 +194,7 @@ const Burger = styled.button`
 
   span {
     position: absolute;
-    left: 12px;
+    left: 14px;
     width: 20px;
     height: 2px;
     border-radius: 2px;
@@ -197,10 +203,10 @@ const Burger = styled.button`
   }
 
   span:nth-child(1) {
-    top: 17px;
+    top: 19px;
   }
   span:nth-child(2) {
-    top: 25px;
+    top: 27px;
   }
 
   &[aria-expanded='true'] span:nth-child(1) {
@@ -218,6 +224,7 @@ const Drawer = styled.div<{ $open: boolean }>`
     display: block;
     position: fixed;
     inset: 68px 0 0 0;
+    z-index: 100;
     background: ${colors.bg};
     overflow-y: auto;
     padding: 16px 16px 40px;
@@ -242,14 +249,45 @@ const DrawerSpacer = styled.div`
   height: 16px;
 `;
 
-const DrawerLink = styled(Link)<{ $active?: boolean }>`
-  display: block;
-  padding: 14px 8px;
-  border-bottom: 1px solid ${colors.line};
+const DrawerLink = styled(Link)<{ $active?: boolean; $nested?: boolean }>`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  margin-bottom: 4px;
+  padding: 14px 14px 14px ${({ $nested }) => ($nested ? '28px' : '14px')};
+  border-radius: 12px;
   font-size: 1.125rem;
   font-weight: 700;
   text-decoration: none;
   color: ${({ $active }) => ($active ? colors.brandDark : colors.ink)};
+  background: ${({ $active }) => ($active ? colors.sageSoft : 'transparent')};
+  box-shadow: ${({ $active }) => ($active ? `inset 4px 0 0 ${colors.brandDark}` : 'none')};
+  transition: background 0.15s ease;
+
+  &::after {
+    content: '';
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+    opacity: 0.6;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: ${({ $active }) => ($active ? colors.sageSoft : colors.creamSoft)};
+    color: ${colors.brandDark};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${colors.brandDark};
+    outline-offset: 2px;
+  }
 `;
 
 const DrawerDonate = styled(ButtonLink)`
@@ -402,6 +440,7 @@ export default function Header({
             key={l.path}
             href={href(l.path)}
             $active={isActive(l.path)}
+            $nested
             aria-current={isActive(l.path) ? 'page' : undefined}
           >
             {l.title}

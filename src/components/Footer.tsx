@@ -46,7 +46,15 @@ const Grid = styled.div`
   }
 
   ${mq.mobile} {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px 20px;
+
+    /* Brand and contact/social blocks span the full width; the two link
+       lists sit side by side to keep the footer short on phones. */
+    & > :first-child,
+    & > :last-child {
+      grid-column: 1 / -1;
+    }
   }
 `;
 
@@ -58,6 +66,12 @@ const Brand = styled.div`
   img {
     width: 88px;
     height: auto;
+  }
+
+  strong {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    color: ${colors.white};
   }
 
   p {
@@ -124,6 +138,7 @@ export default function Footer({
         <Grid>
           <Brand>
             <Image src="/assets/logo/bird-white.svg" alt="" width={88} height={78} />
+            <strong>{dictionary.motto}</strong>
             <p>{dictionary.tagline}</p>
           </Brand>
           <div>

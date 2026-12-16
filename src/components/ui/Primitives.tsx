@@ -22,6 +22,10 @@ export const Section = styled.section<{ $tone?: 'plain' | 'cream' | 'sage' }>`
   ${mq.tablet} {
     padding: 64px 0;
   }
+
+  ${mq.mobile} {
+    padding: 48px 0;
+  }
 `;
 
 export const Eyebrow = styled.span`
