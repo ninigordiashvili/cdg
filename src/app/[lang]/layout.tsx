@@ -43,9 +43,6 @@ export default async function Root(props: {
         <script id="a11y-boot" dangerouslySetInnerHTML={{ __html: a11yBootScript }} />
       </head>
       <body>
-        <a className="skip-link" href="#main">
-          {dictionary.a11y.skip}
-        </a>
         <ColorFilters />
         <StyledComponentsRegistry>
           <Header dictionary={dictionary.nav} a11y={dictionary.a11y} lang={lang} />

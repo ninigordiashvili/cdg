@@ -20,6 +20,8 @@ import {
 import { ArrowRight } from '../ui/Icons';
 import { DiseaseCard, DiseaseGrid } from '../pages/RareDiseases';
 import { EventCard } from '../pages/Events';
+import PartnerCarousel from './PartnerCarousel';
+import { partnerLogos } from '@/content/partners';
 
 /* ---------- Hero ---------- */
 
@@ -434,6 +436,13 @@ export default function Home({ dictionary, rare, events, lang }: HomeProps) {
           </EventsGrid>
         </Container>
       </Section>
+
+      <PartnerCarousel
+        eyebrow={dictionary.partners.eyebrow}
+        title={dictionary.partners.title}
+        altPrefix={dictionary.partners.altPrefix}
+        logos={partnerLogos}
+      />
 
       <Section $tone="sage">
         <Container>

@@ -1,7 +1,8 @@
 'use client';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import styled from 'styled-components';
+import { usePathname } from 'next/navigation';
+import styled, { keyframes } from 'styled-components';
 import type { Dictionary } from '@/get-dictionary';
 import {
   applyA11y,
@@ -15,24 +16,104 @@ import {
 } from '@/lib/a11y';
 import { colors } from '@/theme';
 
+const pulse = keyframes`
+  0% { box-shadow: 0 0 0 0 rgba(14, 59, 36, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(14, 59, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(14, 59, 36, 0); }
+`;
+
+// Fixed support-style widget in the bottom-right corner. Rendered through a
+// portal so the header's backdrop-filter cannot pull it out of the viewport.
+const Widget = styled.div`
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+`;
+
+const fadeIn = keyframes`
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+`;
+
+const Bubble = styled.div`
+  position: relative;
+  max-width: 260px;
+  padding: 12px 40px 12px 16px;
+  border: 1px solid ${colors.line};
+  border-radius: 16px 16px 4px 16px;
+  background: ${colors.white};
+  box-shadow: 0 10px 28px rgba(47, 52, 50, 0.16);
+  animation: ${fadeIn} 0.3s ease-out;
+`;
+
+const BubbleText = styled.button`
+  padding: 0;
+  border: 0;
+  background: none;
+  color: ${colors.ink};
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    color: ${colors.brandDark};
+  }
+`;
+
+const BubbleClose = styled.button`
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: ${colors.muted};
+  cursor: pointer;
+
+  &:hover {
+    background: ${colors.creamSoft};
+    color: ${colors.ink};
+  }
+`;
+
+// How long the welcome message stays up for a first-time visitor.
+const BUBBLE_MS = 3 * 60 * 1000;
+const BUBBLE_SEEN_KEY = 'a11y-bubble-seen';
+
 const Trigger = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  min-width: 48px;
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
   padding: 0;
   border: 2px solid ${colors.brandDark};
   border-radius: 50%;
   background: ${colors.brandDark};
   color: ${colors.white};
+  box-shadow: 0 10px 24px rgba(14, 59, 36, 0.3);
   cursor: pointer;
+  animation: ${pulse} 2.4s ease-out infinite;
 
   svg {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     flex-shrink: 0;
   }
 
@@ -219,13 +300,89 @@ type Toggle =
 
 export default function AccessibilityMenu({ dictionary }: { dictionary: Dictionary['a11y'] }) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [showBubble, setShowBubble] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  // Whether the device has a voice for the page language. `null` = not checked yet.
+  const [hasVoice, setHasVoice] = useState<boolean | null>(null);
+  const [speechSupported, setSpeechSupported] = useState(false);
+  const pathname = usePathname();
   const [settings, setSettings] = useState<A11ySettings>(defaultA11y);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const colorId = useId();
 
-  useEffect(() => setSettings(loadA11y()), []);
+  const stopReading = useCallback(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeaking(false);
+  }, []);
+
+  // Checks which voices the device has for the current page language. If the
+  // list is empty (not loaded yet, or unsupported), the feature stays available.
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return;
+    setSpeechSupported(true);
+    const isGeorgian = document.documentElement.lang === 'ka';
+    const check = () => {
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length === 0) return setHasVoice(true);
+      const prefix = isGeorgian ? 'ka' : 'en';
+      setHasVoice(voices.some((v) => v.lang.toLowerCase().startsWith(prefix)));
+    };
+    check();
+    window.speechSynthesis.addEventListener('voiceschanged', check);
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', check);
+  }, []);
+
+  const readPage = useCallback(() => {
+    if (!('speechSynthesis' in window)) return;
+    const text = (document.querySelector('main') ?? document.body).innerText.trim();
+    if (!text) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = document.documentElement.lang === 'ka' ? 'ka-GE' : 'en-US';
+    utterance.rate = 1;
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    window.speechSynthesis.speak(utterance);
+    setSpeaking(true);
+  }, []);
+
+  // Stop reading when the visitor moves to another page or leaves the site.
+  useEffect(() => {
+    stopReading();
+  }, [pathname, stopReading]);
+
+  useEffect(() => stopReading, [stopReading]);
+
+  const dismissBubble = useCallback(() => {
+    setShowBubble(false);
+    try {
+      localStorage.setItem(BUBBLE_SEEN_KEY, '1');
+    } catch {
+      // Ignore: the message simply may show again next visit.
+    }
+  }, []);
+
+  useEffect(() => {
+    setMounted(true);
+    setSettings(loadA11y());
+
+    // Show the welcome message once per browser, then remember it was seen.
+    let seen = false;
+    try {
+      seen = localStorage.getItem(BUBBLE_SEEN_KEY) === '1';
+    } catch {
+      // Storage unavailable (private window, blocked site data): show it anyway.
+    }
+    if (seen) return;
+    setShowBubble(true);
+    const timer = window.setTimeout(dismissBubble, BUBBLE_MS);
+    return () => window.clearTimeout(timer);
+  }, [dismissBubble]);
 
   const update = useCallback((next: A11ySettings) => {
     setSettings(next);
@@ -277,8 +434,20 @@ export default function AccessibilityMenu({ dictionary }: { dictionary: Dictiona
 
   const percent = Math.round(TEXT_SCALES[settings.scaleIndex] * 100);
 
-  return (
-    <>
+  const trigger = (
+    <Widget>
+      {showBubble && (
+        <Bubble>
+          <BubbleText type="button" onClick={() => setOpen(true)}>
+            {dictionary.bubble}
+          </BubbleText>
+          <BubbleClose type="button" aria-label={dictionary.dismiss} onClick={dismissBubble}>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </BubbleClose>
+        </Bubble>
+      )}
       <Trigger
         ref={triggerRef}
         type="button"
@@ -287,7 +456,7 @@ export default function AccessibilityMenu({ dictionary }: { dictionary: Dictiona
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="4.5" r="2" fill="currentColor" />
           <path
             d="M4.5 8.5l7.5 1.2 7.5-1.2M12 9.7V15m0 0l-3.5 5.5M12 15l3.5 5.5"
@@ -298,6 +467,12 @@ export default function AccessibilityMenu({ dictionary }: { dictionary: Dictiona
           />
         </svg>
       </Trigger>
+    </Widget>
+  );
+
+  return (
+    <>
+      {mounted && createPortal(trigger, document.body)}
 
       {open &&
         createPortal(
@@ -372,6 +547,30 @@ export default function AccessibilityMenu({ dictionary }: { dictionary: Dictiona
                   </Option>
                 ))}
               </OptionList>
+
+              <GroupTitle>{dictionary.listenGroup}</GroupTitle>
+              {!speechSupported || hasVoice === false ? (
+                <Note>
+                  {!speechSupported ? dictionary.listenUnsupported : dictionary.listenNoVoice}
+                </Note>
+              ) : (
+                <OptionList>
+                  <Option>
+                    <div>
+                      <strong>{dictionary.listenTitle}</strong>
+                      <span>{dictionary.listenHint}</span>
+                    </div>
+                    <Switch
+                      type="button"
+                      aria-pressed={speaking}
+                      aria-label={dictionary.listenTitle}
+                      onClick={() => (speaking ? stopReading() : readPage())}
+                    >
+                      {speaking ? dictionary.listenStop : dictionary.listenStart}
+                    </Switch>
+                  </Option>
+                </OptionList>
+              )}
 
               <ResetButton type="button" onClick={() => update(defaultA11y)}>
                 {dictionary.reset}

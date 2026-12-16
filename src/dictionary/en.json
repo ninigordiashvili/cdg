@@ -21,6 +21,8 @@
   },
   "a11y": {
     "open": "Accessibility settings",
+    "bubble": "Need it easier to read? Adjust the site for you.",
+    "dismiss": "Dismiss message",
     "title": "Accessibility",
     "saved": "Settings are saved in this browser.",
     "close": "Close accessibility settings",
@@ -53,6 +55,13 @@
     "imagesHint": "Removes decorative pictures for a calmer page",
     "on": "On",
     "off": "Off",
+    "listenGroup": "Listening",
+    "listenTitle": "Read the page aloud",
+    "listenHint": "Reads the main text of this page out loud.",
+    "listenStart": "Start",
+    "listenStop": "Stop",
+    "listenUnsupported": "Reading aloud is not supported in this browser.",
+    "listenNoVoice": "This device has no Georgian voice installed, so the page cannot be read aloud in Georgian.",
     "reset": "Reset to defaults",
     "skip": "Skip to main content"
   },
@@ -68,9 +77,9 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Foundation for CDG Syndrome and Autism",
-      "title": "Together, no family faces a rare diagnosis alone",
-      "text": "We support children living with congenital disorders of glycosylation (CDG), autism and other rare diseases — and the families who care for them — through information, awareness and direct help.",
+      "eyebrow": "CDG Syndrome and Autism Foundation",
+      "title": "Together toward a common goal and a good cause!",
+      "text": "We help children and teenagers with congenital disorders of glycosylation (CDG), autism and other rare diseases, and their families, by providing accurate information, raising awareness and connecting them with specialists.",
       "primary": "Donate",
       "secondary": "Become a beneficiary",
       "tagline": "Care for children with special needs"
@@ -78,7 +87,7 @@
     "stats": [
       {
         "value": "160+",
-        "label": "known types of CDG"
+        "label": "known CDG gene"
       },
       {
         "value": "1 in 127",
@@ -95,39 +104,44 @@
       "More than 300 million people worldwide live with one of over 6,000 known rare diseases, most of which have a genetic basis. About 70% of rare diseases begin in childhood, and about half of patients are children. That is why early diagnosis, accurate information, specialist involvement and family support play a decisive role."
     ],
     "cdg": {
-      "eyebrow": "Understanding the diagnosis",
-      "title": "What is CDG?",
-      "text": "Congenital disorders of glycosylation (CDG) are a large group of rare genetic conditions. They affect how the body attaches sugar chains (glycans) to proteins and fats — a process almost every cell depends on. Because of this, CDG can affect many organs at once: the brain, muscles, liver, eyes and heart.",
+      "eyebrow": "About the diagnosis",
+      "title": "What is CDG syndrome?",
+      "text": "Congenital disorders of glycosylation (CDG) are a large group of rare genetic diseases that impair glycosylation, the process by which sugar building blocks called glycans are attached to proteins and lipids in the body's cells.\n\nGlycans help proteins form correctly, reach the right place and perform their function. When glycosylation does not work properly, several body systems can be affected at once. Although CDG is linked to sugars, it has nothing in common with diabetes.\n\nToday more than 160 genes (around 170) are known whose changes cause different forms of CDG, and each type is named after the gene whose change causes it. The best-known and most common type is PMM2-CDG (formerly CDG-Ia or Jaeken syndrome), which accounts for about 60% of cases.\n\nThe presentation and severity are individual, from mild forms to multisystem signs, so management relies on the coordinated work of specialists from different fields and on well-informed family support.",
       "link": "Learn more about CDG"
     },
     "autism": {
       "eyebrow": "A different way of experiencing the world",
       "title": "What is autism?",
-      "text": "Autism spectrum disorder (ASD) is a lifelong neurodevelopmental condition that shapes how a person communicates, interacts with others and experiences the world. It is a spectrum: every autistic person has their own strengths and needs, and early, individual support makes a real difference.",
+      "text": "Autism spectrum disorder (ASD) is a lifelong neurodevelopmental condition that affects how a person communicates, interacts with others and perceives the world, including sensory and behavioral aspects. It is a spectrum: every autistic person has their own unique strengths and needs, and early, individual support and adapting the environment make a major difference.",
       "link": "Learn more about autism"
     },
     "rare": {
       "eyebrow": "Rubric",
       "title": "Rare diseases",
-      "text": "A rare disease may affect only a handful of people — but together, rare diseases touch millions of families. In this section we introduce rare conditions in simple language.",
+      "text": "A rare disease may affect only a handful of people, but together, rare diseases touch millions of families. In this section we introduce rare diseases in simple, easy-to-understand language.",
       "link": "See all rare diseases"
     },
     "events": {
       "eyebrow": "Awareness campaigns",
-      "title": "Days we raise our voice",
+      "title": "Dates that unite us",
       "link": "All events"
     },
+    "partners": {
+      "eyebrow": "Our partners",
+      "title": "Partner companies",
+      "altPrefix": "Partner company logo"
+    },
     "help": {
-      "eyebrow": "How you can help",
-      "title": "Every contribution brings a child closer to the care they need",
+      "eyebrow": "How you can help us",
+      "title": "Every contribution creates real change for the children we support.",
       "beneficiary": {
         "title": "Become a beneficiary",
-        "text": "Is your child living with CDG, autism or another rare disease? Fill in the application form and our team will contact you.",
+        "text": "Does your child have CDG syndrome, autism or another rare disease? Fill in the application form and our team will contact you.",
         "btn": "Apply now"
       },
       "donate": {
         "title": "Support a family",
-        "text": "Your donation funds therapies, diagnostics, medication and equipment for children who need them most.",
+        "text": "Your donation is an important support for a better future for children and their families.",
         "btn": "Donate"
       }
     }
@@ -135,15 +149,15 @@
   "cdg": {
     "eyebrow": "Condition overview",
     "title": "Congenital disorders of glycosylation (CDG)",
-    "lead": "CDG is a family of more than 160 rare, inherited metabolic conditions. Most children are diagnosed in infancy, and symptoms can range from mild to severe.",
+    "lead": "CDG is a family of more than 160 rare, inherited metabolic diseases. Most children are diagnosed in infancy, and symptoms can be either mild or severe.",
     "sections": [
       {
         "id": "what-is-cdg",
         "title": "What is CDG?",
         "paragraphs": [
-          "Congenital disorders of glycosylation (CDG) are a large group of rare genetic disorders that affect glycosylation — the process of adding sugar building blocks, called glycans, to proteins and fats in cells throughout the body.",
-          "Glycans help proteins fold correctly, travel to the right place and do their job. When glycosylation does not work properly, many body systems can be affected at the same time. CDG is not related to diabetes, even though it involves sugars.",
-          "The most common type is PMM2-CDG (formerly called CDG-Ia). Each type is named after the gene that causes it."
+          "Congenital disorders of glycosylation (CDG) are not a single disease but a large group of rare genetic metabolic disorders. More than 160 genes (around 170) are known whose mutations cause different forms of CDG, and this number keeps growing as new genes are discovered.\nThe best-known and most common type is PMM2-CDG (formerly CDG-Ia or Jaeken syndrome). It was the first form described clinically, it is still the most frequent today, and about 60% of CDG cases belong to it.\n",
+          "CDG is caused by changes (variants) in genes that control glycosylation. More than 400 genes take part in this process, and changes in more than 160 of them (around 170) are a known cause of CDG.\nMost types are inherited in an autosomal recessive way: a child becomes ill when they inherit the altered copy of the gene from both parents. The parents are usually healthy carriers. When both parents are carriers, each pregnancy has a 25% chance of an affected child (a 50% chance the child is a carrier, and a 25% chance the child does not have the change at all).\nSome types are inherited differently (autosomal dominant or X-linked), and some result from a new (de novo) change in the child's gene, meaning the parents do not carry the same change.\n",
+          "The most common type is PMM2-CDG (formerly CDG-Ia). Each type is named after the gene whose change causes it. "
         ]
       },
       {
@@ -325,32 +339,64 @@
       "paragraphs": [
         "[Placeholder — the founders’ personal story will be added here: how the family received the diagnosis, what challenges they faced, and why they decided to start the foundation.]",
         "Our mission is to make sure that no family in Georgia faces CDG, autism or another rare disease alone — by sharing reliable information, raising awareness and helping children get the diagnostics, therapy and care they need."
+      ],
+      "readMore": "Read more",
+      "fullParagraphs": [
+        "[Full story — detailed text about the foundation and its founders will be added here.]"
       ]
     },
     "values": [
       {
         "title": "Information",
-        "text": "Clear, reliable information about CDG, autism and rare diseases in Georgian."
+        "text": "Clear, reliable information about CDG, autism and rare diseases in Georgian.",
+        "details": [
+          "[Detailed text for this value will be added here.]"
+        ]
       },
       {
         "title": "Awareness",
-        "text": "Campaigns that help society, doctors and schools understand and include our children."
+        "text": "Campaigns that help society, doctors and schools understand and include our children.",
+        "details": [
+          "[Detailed text for this value will be added here.]"
+        ]
       },
       {
         "title": "Direct help",
-        "text": "Financial support for diagnostics, therapy, medication and equipment."
+        "text": "Financial support for diagnostics, therapy, medication and equipment.",
+        "details": [
+          "[Detailed text for this value will be added here.]"
+        ]
       },
       {
         "title": "Community",
-        "text": "A network where parents can share experience, find answers and support one another."
+        "text": "A network where parents can share experience, find answers and support one another.",
+        "details": [
+          "[Detailed text for this value will be added here.]"
+        ]
       }
     ],
-    "history": {
-      "title": "History of the foundation",
-      "paragraphs": [
-        "[Placeholder — the foundation’s history will be added here: when it was founded, key milestones, partners and the children and families it has helped so far.]"
+    "team": {
+      "title": "Our team",
+      "members": [
+        {
+          "name": "Tata Tsintsadze",
+          "role": "Founder and Director, CDG Syndrome and Autism Foundation"
+        },
+        {
+          "name": "Giorgi Gvelesiani",
+          "role": "Head of Business Sector Relations, CDG Syndrome and Autism Foundation"
+        },
+        {
+          "name": "Mariam Tsintsadze",
+          "role": "Head of Beneficiary Relations"
+        },
+        {
+          "name": "Taso Franchuk",
+          "role": "Graphic Designer"
+        }
       ]
-    }
+    },
+    "readClose": "Close"
   },
   "events": {
     "eyebrow": "Events",
